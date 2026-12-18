@@ -1,0 +1,584 @@
+/* 손님 지도 · 짙은 도로 지도 + 흰 시트. style.css 뒤에 불러온다. */
+.map.v2 {
+  --ink: #111827;
+  --line: #dfe4ec;
+  --muted: #4b5565;
+  --amber: #ffb638;
+  --pin: #f59e0b;
+  --night: #090d16;
+  --night-2: #172033;
+  position: relative;
+  height: 100dvh;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.map.v2:before,
+.map.v2:after,
+.map.v2 .glow {
+  display: none;
+}
+.map.v2 .stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+}
+.map.v2 .canvas {
+  top: 50%;
+  width: calc(var(--limit, 1100px) * var(--zoom));
+  transition: width 160ms ease-out;
+}
+.map.v2 .canvas.dragging {
+  transition: none;
+}
+.map.v2 .citybase {
+  mask-image: radial-gradient(circle at center, #000 52%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 52%, transparent 74%);
+}
+.map.v2 .station,
+.map.v2 .street {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #cbd5e1;
+  text-shadow:
+    0 0 3px var(--night),
+    0 0 6px var(--night);
+  white-space: nowrap;
+  margin: 0;
+}
+.map.v2 .station {
+  color: #f8fafc;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #172033;
+  border: 1px solid #2c3a55;
+  text-shadow: none;
+}
+.map.v2 .street {
+  color: #8b9bb4;
+  letter-spacing: 0.08em;
+}
+
+/* 핀: 번호는 고정, 마감은 흐리게 */
+.map.v2 .marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+  color: #f8fafc;
+}
+.map.v2 .marker b {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 16px;
+  background: var(--pin);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 750;
+  border: 2px solid var(--night);
+  box-shadow: 0 0 0 1px #f59e0b66;
+  filter: none;
+  animation: none;
+}
+.map.v2 .marker span {
+  font-size: 13px;
+  font-weight: 650;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #090d16d9;
+  color: #f8fafc;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.map.v2 .marker.off b {
+  background: #2a3448;
+  color: #8b9bb4;
+  box-shadow: none;
+}
+.map.v2 .marker.off span {
+  color: #8b9bb4;
+}
+.map.v2 .marker:hover b,
+.map.v2 .marker:focus-visible b {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.map.v2.ignite .marker b {
+  animation: pin-on 320ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.map.v2.ignite .marker span {
+  animation: pin-on 320ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 80ms + 80ms);
+}
+@keyframes pin-on {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.map.v2 .anchor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.map.v2 .anchor i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #8b9bb4;
+  background: var(--night);
+}
+.map.v2 .anchor span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: #090d16d9;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* 지도 조작 */
+.map.v2 .zooms {
+  position: absolute;
+  z-index: 3;
+  right: max(16px, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #2c3a55;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--night-2);
+  box-shadow: none;
+  left: auto;
+  bottom: auto;
+}
+.map.v2 .zooms button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: #f8fafc;
+  font-size: 20px;
+  background: none;
+  border-radius: 0;
+}
+.map.v2 .zooms button + button {
+  border-top: 1px solid #2c3a55;
+}
+.map.v2 .zooms button:disabled {
+  color: #4b5565;
+}
+.map.v2 .zooms button:hover:not(:disabled) {
+  background: #23304a;
+}
+.map.v2 .north {
+  position: absolute;
+  z-index: 3;
+  right: max(16px, env(safe-area-inset-right));
+  top: calc(50% - 92px);
+  width: 40px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.map.v2 .north:before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  border: 5px solid transparent;
+  border-bottom: 7px solid #cbd5e1;
+}
+.map.v2 .credit {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  bottom: 4px;
+  left: auto;
+  top: auto;
+  font-size: 10px;
+}
+.map.v2 .credit a {
+  color: #8b9bb4;
+  text-decoration: none;
+}
+
+/* 시트 (흰 편집면) */
+.map.v2 .panel {
+  display: contents;
+}
+.map.v2 .maptitle {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(16px + env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right)) 16px
+    max(16px, env(safe-area-inset-left));
+  background: #090d16e6;
+  border-bottom: 1px solid #23304a;
+  color: #f8fafc;
+  pointer-events: auto;
+}
+.map.v2 .maptitle > div {
+  min-width: 0;
+}
+.map.v2 .maptitle .date {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #cbd5e1;
+  gap: 0;
+}
+.map.v2 .maptitle h1 {
+  margin: 2px 0 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.map.v2 .maptitle .event {
+  margin: 0;
+  font-size: 13px;
+  color: #8b9bb4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.map.v2 .lang {
+  position: static;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #2c3a55;
+  background: var(--night-2);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 650;
+}
+.map.v2 .lang .icon {
+  width: 16px;
+  height: 16px;
+}
+.map.v2 .weather {
+  margin-top: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.map.v2 .tray {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 58dvh;
+  overflow: auto;
+  padding: 16px max(16px, env(safe-area-inset-right))
+    calc(16px + env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left));
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+  background: #fff;
+  color: var(--ink);
+}
+.map.v2 .tray:before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  margin: -8px auto 12px;
+}
+.map.v2 .tray > .line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.map.v2 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.map.v2 .eyebrow .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8a94a6;
+}
+.map.v2.confirmed .eyebrow .dot,
+.map.v2.open .eyebrow .dot {
+  background: var(--pin);
+}
+.map.v2.pending .eyebrow .dot {
+  background: transparent;
+  border: 2px solid #8a94a6;
+}
+.map.v2 .tray h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.map.v2 .windows {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+}
+.map.v2 .windows i {
+  width: 24px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  filter: none;
+}
+.map.v2 .windows i.on {
+  background: var(--ink);
+}
+
+.map.v2 .arrive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.map.v2 .arrive select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 40px;
+  min-width: 112px;
+  padding: 0 36px 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111827' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.map.v2 .arrive select:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.map.v2 .shops:not(:empty) {
+  display: block;
+  margin-top: 8px;
+}
+.map.v2 .shops button {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+}
+.map.v2 .shops button:last-child {
+  border-bottom: 0;
+}
+.map.v2 .shops .number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--pin);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+  margin: 0;
+}
+.map.v2 .shops strong {
+  display: block;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.map.v2 .shops small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.map.v2 .shops .last {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.map.v2 .shops .icon {
+  width: 16px;
+  height: 16px;
+  color: #8a94a6;
+}
+.map.v2 .shops button.off {
+  color: #8a94a6;
+}
+.map.v2 .shops button.off .number {
+  background: #eceff3;
+  color: #8a94a6;
+}
+.map.v2 .shops button.off small {
+  color: #8a94a6;
+}
+.map.v2 .shops button:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 데스크톱: 왼쪽 시트 + 나머지 지도 */
+@media (min-width: 800px) {
+  .map.v2 .stage {
+    left: 400px;
+  }
+  .map.v2 .panel {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 400px;
+    background: #fff;
+    border-right: 1px solid var(--line);
+    overflow: auto;
+  }
+  .map.v2 .maptitle,
+  .map.v2 .tray {
+    position: static;
+    max-height: none;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 0;
+  }
+  .map.v2 .maptitle {
+    padding: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .map.v2 .maptitle .date {
+    color: var(--muted);
+  }
+  .map.v2 .maptitle h1 {
+    font-size: 32px;
+    line-height: 40px;
+    margin-top: 4px;
+  }
+  .map.v2 .maptitle .event {
+    color: var(--muted);
+    white-space: normal;
+  }
+  .map.v2 .lang {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .map.v2 .weather {
+    color: var(--muted);
+  }
+  .map.v2 .tray {
+    border-top: 0;
+    padding: 24px;
+  }
+  .map.v2 .tray:before {
+    display: none;
+  }
+  .map.v2 .tray h3 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .map.v2 .zooms,
+  .map.v2 .north {
+    right: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map.v2.ignite .marker b,
+  .map.v2.ignite .marker span,
+  .map.v2 .canvas {
+    animation: none;
+    transition: none;
+  }
+}
+.map.v2 .marker b:before,
+.map.v2 .marker b:after {
+  display: none;
+}
+.map.v2 .maptitle,
+.map.v2 .maptitle p,
+.map.v2 .maptitle h1 {
+  text-shadow: none;
+}
+.map.v2 .shops .icon {
+  display: block;
+}
+@media (max-width: 799px) and (max-height: 700px) {
+  .map.v2 .tray {
+    max-height: 54dvh;
+  }
+  .map.v2 .zooms button {
+    width: 36px;
+    height: 36px;
+  }
+  .map.v2 .zooms button[data-do="center"] {
+    display: none;
+  }
+}

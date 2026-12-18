@@ -1,0 +1,62 @@
+{
+  "jongno": {
+    "양식": {
+      "stores": 157.25,
+      "orders": 43244,
+      "sales": 3083968085,
+      "usual": 0.25,
+      "ticket": 71316
+    },
+    "일식": {
+      "stores": 114.5,
+      "orders": 85511,
+      "sales": 9758653395,
+      "usual": 0.68,
+      "ticket": 114122
+    },
+    "중식": {
+      "stores": 88.25,
+      "orders": 70533,
+      "sales": 6458326476,
+      "usual": 0.73,
+      "ticket": 91565
+    },
+    "한식": {
+      "stores": 1475.0,
+      "orders": 1293883,
+      "sales": 96080124051,
+      "usual": 0.8,
+      "ticket": 74257
+    }
+  },
+  "seongsu": {
+    "양식": {
+      "stores": 30.75,
+      "orders": 350,
+      "sales": 20894498,
+      "usual": 0.01,
+      "ticket": 59699
+    },
+    "일식": {
+      "stores": 22.25,
+      "orders": 10157,
+      "sales": 639954884,
+      "usual": 0.42,
+      "ticket": 63006
+    },
+    "중식": {
+      "stores": 16.75,
+      "orders": 393,
+      "sales": 19253202,
+      "usual": 0.02,
+      "ticket": 48990
+    },
+    "한식": {
+      "stores": 208.0,
+      "orders": 161074,
+      "sales": 10716067024,
+      "usual": 0.71,
+      "ticket": 66529
+    }
+  }
+}

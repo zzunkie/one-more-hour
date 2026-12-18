@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 시간 더</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root { --ink:#1b2130; --muted:#5b6476; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff; --accent:#1d3f8f; --lit:#f2a516; --lit-soft:#fdf0d2; --ok:#1f7a4d; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:var(--ink); background:var(--bg); }
+header.top { display:flex; align-items:center; gap:12px; padding:14px 20px; background:#fff; border-bottom:1px solid var(--line); }
+header.top h1 { font-size:18px; margin:0; }
+header.top .sel { margin-left:auto; display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+select, button { font:inherit; }
+.wrap { display:flex; gap:18px; padding:18px 20px; align-items:flex-start; flex-wrap:wrap; }
+.phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:0 2px 10px rgba(20,30,60,.06); }
+.phone .bar { padding:12px 16px; font-weight:700; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.phone .bar small { font-weight:400; color:var(--muted); }
+.pad { padding:14px 16px; }
+.big { font-size:30px; font-weight:800; color:var(--accent); line-height:1.1; }
+.label { font-size:12px; color:var(--muted); }
+.row { display:flex; justify-content:space-between; align-items:baseline; margin:6px 0; font-size:14px; }
+.why { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px; }
+.why span { font-size:12px; padding:3px 8px; border-radius:10px; background:#eef2fa; color:#26407a; }
+.meter { height:10px; border-radius:5px; background:#eceff4; position:relative; margin:8px 0 2px; }
+.meter i { position:absolute; top:0; bottom:0; left:0; border-radius:5px; background:#aab3c5; }
+.meter b { position:absolute; top:-3px; bottom:-3px; width:3px; background:var(--accent); border-radius:2px; }
+hr { border:0; border-top:1px solid var(--line); margin:12px 0; }
+input[type=range] { width:100%; }
+.cta { width:100%; padding:13px; border:0; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-size:16px; cursor:pointer; }
+.cta.done { background:var(--ok); }
+.peers { display:flex; gap:6px; margin-top:10px; }
+.peers i { flex:1; height:8px; border-radius:4px; background:#e3e7ee; }
+.peers i.on { background:var(--lit); }
+#map { height:430px; }
+.list { max-height:150px; overflow:auto; }
+.shop { display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px solid #f0f2f5; }
+.shop em { font-style:normal; color:var(--ok); font-weight:700; }
+.panel { flex:1; min-width:320px; background:#fff; border:1px solid var(--line); border-radius:14px; }
+.panel h2 { font-size:15px; margin:0; padding:12px 16px; border-bottom:1px solid var(--line); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+td, th { padding:7px 10px; border-bottom:1px solid #eef0f4; text-align:left; }
+th { color:var(--muted); font-weight:600; }
+td.n { text-align:right; font-variant-numeric:tabular-nums; }
+.bar2 { height:8px; background:#eceff4; border-radius:4px; position:relative; }
+.bar2 i { position:absolute; left:0; top:0; bottom:0; background:var(--accent); border-radius:4px; }
+.bar2 b { position:absolute; top:-3px; bottom:-3px; width:2px; background:#c2410c; }
+.toggle { font-size:12px; border:1px solid var(--line); background:#fff; border-radius:10px; padding:3px 8px; cursor:pointer; }
+.lit-badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:10px; background:var(--lit-soft); color:#8a5a00; font-weight:700; }
+.src { font-size:11px; color:var(--muted); padding:8px 16px 12px; }
+</style></head>
+<body>
+<header class="top"><h1>한 시간 더</h1><span class="label">골목 공동 연장 예보 · 시제품</span>
+<div class="sel">골목 <select id="area"></select> 날짜 <select id="night"></select></div></header>
+<div class="wrap">
+  <section class="phone" id="merchant" aria-label="상인 화면">
+    <div class="bar">상인 알림 <small id="m-time">19:30 확정 예보</small></div>
+    <div class="pad">
+      <div class="label" id="m-where"></div>
+      <div class="big" id="m-pct"></div>
+      <div class="label">오늘 밤 10시 골목 일대 방문 인구 예보 (평소 대비)</div>
+      <div class="meter"><i id="m-base"></i><b id="m-pred"></b></div>
+      <div class="row"><span class="label">평소(지난 4주 같은 요일)</span><span id="m-basen"></span></div>
+      <div class="row"><span class="label">오늘 예보</span><strong id="m-predn"></strong></div>
+      <div class="why" id="m-why"></div>
+      <hr>
+      <div class="row"><span>우리 업종 밤 객단가</span><strong id="m-ticket"></strong></div>
+      <div class="row"><span>연장 인원 (사장님 포함)</span><select id="m-staff"><option value="1">1명</option><option value="2">2명</option><option value="3" selected>3명</option><option value="4">4명</option></select></div>
+      <div class="row"><span>인건비 (연장 1시간, 야간 시급)</span><span id="m-wage"></span></div>
+      <div class="row"><span>식재료비 비중</span><span id="m-foodv"></span></div>
+      <input type="range" id="m-food" min="20" max="60" value="40">
+      <div class="row"><span>손익분기</span><strong id="m-bep"></strong></div>
+      <div class="row"><span class="label">평소 결제 (이 동네 같은 업종, 점포당 한 시간)</span><span id="m-usual"></span></div>
+      <div class="row"><span>남으려면 평소보다</span><strong id="m-need"></strong></div>
+      <hr>
+      <div class="row"><span class="label">가게</span><select id="m-shop"></select></div>
+      <button class="cta" id="m-go">오늘 23시까지 연장</button>
+      <div class="peers" id="m-peers"></div>
+      <div class="label" id="m-peerstxt" style="margin-top:6px"></div>
+    </div>
+  </section>
+  <section class="phone" id="citizen" aria-label="시민 지도">
+    <div class="bar"><span id="c-title">오늘 밤 열린 골목</span> <button class="toggle" id="c-lang">EN</button></div>
+    <div id="map"></div>
+    <div class="pad">
+      <div id="c-status"></div>
+      <div class="list" id="c-list"></div>
+    </div>
+  </section>
+  <section class="panel" id="board" aria-label="현황판">
+    <h2>상인회·자치구 현황판</h2>
+    <table id="b-share"></table>
+    <table id="b-night" style="margin-top:6px"></table>
+    <div class="src">출처: 서울특별시·KT 서울시 통신데이터(행정동별 생활인구 250m), 서울시 상권분석서비스(추정매출·영역), 서울시 문화행사 정보, 서울시 일반음식점 인허가 정보.</div>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js?v=14"></script>
+</body></html>

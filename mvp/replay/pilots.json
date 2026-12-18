@@ -1,0 +1,254 @@
+{
+  "jongno": {
+    "scenarios": [
+      {
+        "id": "jongno-lantern",
+        "date": "2026-05-16",
+        "name": "연등회"
+      },
+      {
+        "id": "jongno-hanbok",
+        "date": "2026-09-11",
+        "name": "종로한복축제"
+      },
+      {
+        "id": "jongno-winter",
+        "date": "2025-12-21",
+        "name": "연말 빛초롱 시즌"
+      },
+      {
+        "id": "jongno-march1",
+        "date": "2026-03-01",
+        "name": "삼일절 연휴"
+      },
+      {
+        "id": "jongno-weekday",
+        "date": "2026-01-15",
+        "name": "행사 없는 평일 급증"
+      },
+      {
+        "id": "jongno-quiet",
+        "date": "2026-06-09",
+        "name": "한산한 평일"
+      }
+    ],
+    "dong": "종로1·2·3·4가동",
+    "share": 0.283,
+    "code": "3120009",
+    "forecasts": {
+      "jongno-lantern": {
+        "lag4": 37304,
+        "p1630": 39021,
+        "p1930": 69542,
+        "y": 75600
+      },
+      "jongno-hanbok": {
+        "lag4": 33610,
+        "p1630": 35391,
+        "p1930": 39348,
+        "y": 43890
+      },
+      "jongno-winter": {
+        "lag4": 6481,
+        "p1630": 7552,
+        "p1930": 13394,
+        "y": 10010
+      },
+      "jongno-march1": {
+        "lag4": 7774,
+        "p1630": 15060,
+        "p1930": 22039,
+        "y": 17727
+      },
+      "jongno-weekday": {
+        "lag4": 21919,
+        "p1630": 29065,
+        "p1930": 29273,
+        "y": 27703
+      },
+      "jongno-quiet": {
+        "lag4": 27034,
+        "p1630": 27982,
+        "p1930": 26078,
+        "y": 23050
+      }
+    },
+    "shops": [
+      {
+        "name": "달빛식당",
+        "en": "Dalbit Kitchen",
+        "menu": "된장찌개",
+        "dish": "Soybean stew",
+        "last": 1350,
+        "lat": 37.571974,
+        "lon": 126.989211,
+        "kind": "한식",
+        "stores": 1475.0,
+        "orders": 1293883,
+        "sales": 96080124051,
+        "usual": 0.8,
+        "ticket": 74257
+      },
+      {
+        "name": "골목우동",
+        "en": "Alley Udon",
+        "menu": "유부우동",
+        "dish": "Tofu udon",
+        "last": 1340,
+        "lat": 37.572742,
+        "lon": 126.989083,
+        "kind": "일식",
+        "stores": 114.5,
+        "orders": 85511,
+        "sales": 9758653395,
+        "usual": 0.68,
+        "ticket": 114122
+      },
+      {
+        "name": "종로전집",
+        "en": "Jongno Jeon",
+        "menu": "해물파전",
+        "dish": "Seafood pancake",
+        "last": 1360,
+        "lat": 37.572488,
+        "lon": 126.990358,
+        "kind": "한식",
+        "stores": 1475.0,
+        "orders": 1293883,
+        "sales": 96080124051,
+        "usual": 0.8,
+        "ticket": 74257
+      },
+      {
+        "name": "온기국밥",
+        "en": "Ongi Gukbap",
+        "menu": "소고기국밥",
+        "dish": "Beef soup",
+        "last": 1355,
+        "lat": 37.571547,
+        "lon": 126.988908,
+        "kind": "한식",
+        "stores": 1475.0,
+        "orders": 1293883,
+        "sales": 96080124051,
+        "usual": 0.8,
+        "ticket": 74257
+      }
+    ]
+  },
+  "seongsu": {
+    "scenarios": [
+      {
+        "id": "seongsu-mayday",
+        "date": "2026-04-30",
+        "name": "근로자의 날 전날"
+      },
+      {
+        "id": "seongsu-children",
+        "date": "2026-05-04",
+        "name": "어린이날 전날"
+      },
+      {
+        "id": "seongsu-oct2",
+        "date": "2026-10-02",
+        "name": "개천절 연휴 전날"
+      },
+      {
+        "id": "seongsu-quiet",
+        "date": "2026-06-09",
+        "name": "한산한 평일"
+      }
+    ],
+    "dong": "성수2가3동",
+    "share": 0.303,
+    "code": "3130071",
+    "forecasts": {
+      "seongsu-mayday": {
+        "lag4": 7631,
+        "p1630": 12126,
+        "p1930": 12269,
+        "y": 11914
+      },
+      "seongsu-children": {
+        "lag4": 6066,
+        "p1630": 8734,
+        "p1930": 9206,
+        "y": 8982
+      },
+      "seongsu-oct2": {
+        "lag4": 7319,
+        "p1630": 12099,
+        "p1930": 10819,
+        "y": 8769
+      },
+      "seongsu-quiet": {
+        "lag4": 7529,
+        "p1630": 7567,
+        "p1930": 7114,
+        "y": 7158
+      }
+    },
+    "shops": [
+      {
+        "name": "성수밥상",
+        "en": "Seongsu Table",
+        "menu": "돌솥비빔밥",
+        "dish": "Stone pot bibimbap",
+        "last": 1350,
+        "lat": 37.546674,
+        "lon": 127.052927,
+        "kind": "한식",
+        "stores": 208.0,
+        "orders": 161074,
+        "sales": 10716067024,
+        "usual": 0.71,
+        "ticket": 66529
+      },
+      {
+        "name": "저녁소바",
+        "en": "Evening Soba",
+        "menu": "메밀소바",
+        "dish": "Buckwheat noodles",
+        "last": 1345,
+        "lat": 37.546674,
+        "lon": 127.052927,
+        "kind": "일식",
+        "stores": 22.25,
+        "orders": 10157,
+        "sales": 639954884,
+        "usual": 0.42,
+        "ticket": 63006
+      },
+      {
+        "name": "공방반점",
+        "en": "Gongbang Wok",
+        "menu": "짬뽕",
+        "dish": "Spicy noodle soup",
+        "last": 1360,
+        "lat": 37.546674,
+        "lon": 127.052927,
+        "kind": "중식",
+        "stores": 16.75,
+        "orders": 393,
+        "sales": 19253202,
+        "usual": 0.02,
+        "ticket": 48990
+      },
+      {
+        "name": "나루분식",
+        "en": "Naru Bunsik",
+        "menu": "떡볶이",
+        "dish": "Spicy rice cakes",
+        "last": 1355,
+        "lat": 37.546674,
+        "lon": 127.052927,
+        "kind": "한식",
+        "stores": 208.0,
+        "orders": 161074,
+        "sales": 10716067024,
+        "usual": 0.71,
+        "ticket": 66529
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+/* 자치구 운용판 · 흰 바탕, 1px 선, 숫자 정렬. style.css 뒤에 불러온다. */
+body.district {
+  --ink: #111827;
+  --line: #dfe4ec;
+  --muted: #4b5565;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body.district .admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding-block: 0;
+  padding-inline: max(24px, calc((100vw - 1040px) / 2 + 24px));
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+body.district .admin .brand span {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+  padding-left: 12px;
+  margin-left: 12px;
+  border-left: 1px solid var(--line);
+}
+body.district .tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+body.district .tools button:hover {
+  background: #f6f7f9;
+}
+body.district main.district {
+  max-width: 1040px;
+  padding: 32px 24px 48px;
+}
+body.district main.district > h1 {
+  display: inline-block;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  margin: 0 16px 0 0;
+}
+body.district main.district > .edit {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+}
+body.district .columns {
+  gap: 0;
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+body.district .columns article {
+  padding: 24px;
+  border: 0;
+  border-top: 0;
+  background: #fff;
+}
+body.district .columns article + article {
+  border-left: 1px solid var(--line);
+}
+body.district .columns .current {
+  box-shadow: inset 0 3px 0 #ffb638;
+}
+body.district .columns h2 {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+body.district .columns time {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+body.district .columns article p {
+  margin: 4px 0 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+body.district .columns article .line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+body.district .columns article .line.group {
+  margin-top: 8px;
+  border-top: 1px solid var(--ink);
+}
+body.district .columns article .line:last-child {
+  border-bottom: 0;
+}
+body.district .columns article b {
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+body.district .observation {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+@media (max-width: 850px) {
+  body.district main.district {
+    padding: 24px 16px 40px;
+  }
+  body.district .columns article + article {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  body.district .columns article {
+    padding: 16px;
+  }
+}

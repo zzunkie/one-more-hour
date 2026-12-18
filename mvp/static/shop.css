@@ -1,0 +1,739 @@
+/* 사장님 화면 + 상단 역할 전환 shell (shop) */
+body.merchant,
+body.show {
+  --s-ink: #111827;
+  --s-line: #dfe4ec;
+  --s-dim: #4b5563;
+  --s-amber: #ffb638;
+  --s-lamp: #f59e0b;
+  --s-road: #111827;
+  --s-pad: 24px;
+  --head: 56px;
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    "Apple SD Gothic Neo",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--s-ink);
+}
+
+/* ---------- /merchant 단독: 440px 흰 편집면 + 짙은 지도면 ---------- */
+body.merchant {
+  background: var(--s-road);
+}
+body.merchant::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 0 440px;
+  background: url(/static/jongno.svg) center/cover no-repeat;
+  filter: invert(1) grayscale(1) brightness(0.55);
+  opacity: 0.22;
+  pointer-events: none;
+}
+body.merchant.embedded::after {
+  display: none;
+}
+body.merchant .app-shell {
+  max-width: 440px;
+  margin: 0;
+  background: #fff;
+  border-right: 1px solid var(--s-line);
+  min-height: 100dvh;
+  position: relative;
+  z-index: 1;
+}
+body.merchant.embedded .app-shell,
+body.merchant.embedded {
+  max-width: none;
+  border: 0;
+  background: #fff;
+}
+@media (max-width: 679px) {
+  body.merchant {
+    background: #fff;
+  }
+  body.merchant::after {
+    display: none;
+  }
+  body.merchant .app-shell {
+    max-width: none;
+    border: 0;
+  }
+}
+body.merchant .app-shell > header {
+  height: 56px;
+  padding: 0 var(--s-pad);
+  border-bottom: 1px solid var(--s-line);
+}
+body.merchant .app-shell > header > span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--s-dim);
+}
+body.merchant .brand img {
+  width: 28px;
+  height: 32px;
+}
+body.merchant .brand .wordmark {
+  width: 92px;
+  height: auto;
+}
+body.merchant .app-shell nav {
+  border-top: 1px solid var(--s-line);
+  padding: 4px 0 max(4px, env(safe-area-inset-bottom));
+}
+body.merchant .app-shell nav button {
+  min-height: 48px;
+  font-size: 12px;
+  color: #6b7280;
+}
+body.merchant .app-shell nav [aria-current="page"] {
+  color: var(--s-ink);
+  font-weight: 700;
+}
+body.merchant .app-shell nav [aria-current="page"] .icon {
+  color: var(--s-lamp);
+}
+
+/* ---------- 오늘 밤 ---------- */
+.shop-v2 {
+  padding: 0 var(--s-pad);
+  gap: 0;
+}
+.shop-v2 > * {
+  border-bottom: 1px solid var(--s-line);
+}
+.shop-v2 .night {
+  background: none;
+  color: var(--s-ink);
+  min-height: 0;
+  padding: 16px 0 12px;
+  gap: 4px;
+}
+.shop-v2 .store {
+  width: 100%;
+  justify-content: space-between;
+}
+.shop-v2 .select {
+  font-size: 20px;
+  font-weight: 760;
+}
+.shop-v2 .select select {
+  max-width: 240px;
+  padding-right: 22px;
+  color: var(--s-ink);
+}
+.shop-v2 .select > .icon:last-child {
+  color: var(--s-dim);
+}
+.shop-v2 .store > span {
+  border: 0;
+  padding: 0;
+  color: var(--s-dim);
+  font-size: 13px;
+  font-weight: 560;
+}
+.shop-v2 .outlook {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--s-dim);
+  font-weight: 540;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.shop-v2 .tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  color: var(--s-dim);
+  letter-spacing: 0;
+}
+.shop-v2 .tag.live {
+  border-color: #10b981;
+  color: #047857;
+}
+
+.shop-v2 .forecast {
+  margin: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--s-line);
+  position: relative;
+}
+.shop-v2 .hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin: 0;
+  gap: 0 8px;
+}
+.shop-v2 .hero > span {
+  grid-column: 1 / -1;
+  color: var(--s-dim);
+  text-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.shop-v2 .hero strong {
+  color: var(--s-ink);
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 780;
+  letter-spacing: -0.04em;
+}
+.shop-v2 .hero strong.word {
+  font-size: 40px;
+}
+.shop-v2 .hero .flag {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--s-ink);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.shop-v2 .chart.mini {
+  margin: 8px 0 8px;
+  gap: 6px;
+  position: relative;
+}
+.shop-v2 .bar {
+  font-size: 13px;
+  color: var(--s-dim);
+  gap: 8px;
+}
+.shop-v2 .bar span {
+  min-width: 40px;
+}
+.shop-v2 .bar b {
+  height: 8px;
+  border-radius: 2px;
+  background: #f1f3f7;
+  position: relative;
+}
+.shop-v2 .bar b::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--base);
+  border-left: 1.5px dashed var(--s-ink);
+}
+.shop-v2 .bar i {
+  border-radius: 2px;
+  background: #c7ced9;
+}
+.shop-v2 .bar.hot {
+  color: var(--s-ink);
+}
+.shop-v2 .bar.hot i {
+  background: var(--s-lamp);
+}
+.shop-v2 .bar em {
+  width: 76px;
+  font-size: 13px;
+}
+.shop-v2 .chart .base {
+  margin: 0 0 0 48px;
+  font-size: 12px;
+  color: var(--s-dim);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shop-v2 .chart .base i {
+  width: 0;
+  height: 10px;
+  border-left: 1.5px dashed var(--s-ink);
+}
+.shop-v2 .note {
+  font-size: 12px;
+  color: var(--s-dim);
+}
+.shop-v2 .forecast .forecast-alert {
+  color: var(--s-ink);
+  font-weight: 700;
+}
+.shop-v2 .forecast.live .edit {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  color: var(--s-ink);
+  font-size: 13px;
+}
+.shop-v2 .city-summary {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--s-dim);
+}
+
+/* 비용 행: 누르면 비용 입력 */
+.shop-v2 .economy {
+  margin: 0;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 2px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--s-line);
+}
+.shop-v2 .economy:hover {
+  background: linear-gradient(90deg, transparent, #f9fafb 12%, #f9fafb 88%, transparent);
+}
+.shop-v2 .k {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--s-dim);
+}
+.shop-v2 .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--s-ink);
+  font-weight: 650;
+}
+.shop-v2 .more .icon {
+  width: 15px;
+  height: 15px;
+}
+.shop-v2 .amount {
+  margin: 2px 0;
+  gap: 4px 10px;
+}
+.shop-v2 .amount strong {
+  font-size: 32px;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.shop-v2 .amount span {
+  color: var(--s-dim);
+  font-size: 13px;
+}
+.shop-v2 .amount span b {
+  color: var(--s-ink);
+  font-weight: 760;
+}
+.shop-v2 .sub {
+  font-size: 12px;
+  color: var(--s-dim);
+}
+
+/* 참여 현황 */
+.shop-v2 .crew {
+  padding: 16px 0;
+}
+.shop-v2 .crew .k b {
+  font-size: 16px;
+  color: var(--s-ink);
+  font-weight: 780;
+}
+.shop-v2 .crew ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.shop-v2 .crew li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+  font-size: 14px;
+  border-top: 1px solid #f1f3f7;
+  color: #9ca3af;
+}
+.shop-v2 .crew li:first-child {
+  border-top: 0;
+}
+.shop-v2 .crew li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #c7ced9;
+  margin-right: 10px;
+  flex: none;
+}
+.shop-v2 .crew li.on::before {
+  background: var(--s-lamp);
+  border-color: var(--s-lamp);
+}
+.shop-v2 .crew li.off::before {
+  background: #fff;
+  border-color: #9ca3af;
+}
+.shop-v2 .crew li b {
+  flex: 1;
+  color: var(--s-ink);
+  font-weight: 650;
+}
+.shop-v2 .crew li > span {
+  font-size: 12px;
+}
+.shop-v2 .crew li:not(.on) > span {
+  flex: 1;
+}
+.shop-v2 .crew li.own > span {
+  color: var(--s-ink);
+  font-weight: 700;
+}
+
+/* 하단 주 버튼 */
+.shop-v2 .decision {
+  margin-top: auto;
+  border: 0;
+  padding: 16px 0 16px;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+}
+.shop-v2 .cta,
+#sheet .shop-form .cta,
+.ledger .cta {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 8px;
+  background: var(--s-amber);
+  color: var(--s-ink);
+  font-size: 17px;
+  font-weight: 760;
+  box-shadow: none;
+  gap: 8px;
+}
+.shop-v2 .cta:hover:not(:disabled) {
+  background: #ffa91a;
+}
+.shop-v2 .cta:disabled {
+  background: #f1f3f7;
+  color: #4b5563;
+  opacity: 1;
+}
+.shop-v2 .cta.success:disabled {
+  background: var(--s-ink);
+  color: #fff;
+}
+.shop-v2 .cta.success .icon {
+  color: var(--s-amber);
+}
+.shop-v2 .cta[data-do="leave"] {
+  background: #fff;
+  border: 1px solid var(--s-ink);
+}
+.shop-v2 .fraction {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #11182714;
+}
+.shop-v2 .decision p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--s-dim);
+  text-align: center;
+}
+.shop-v2 .decision p button {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--s-ink);
+  text-decoration: underline;
+  min-height: 24px;
+}
+
+/* 짧은 높이 */
+@media (max-height: 720px) {
+  .shop-v2 .night {
+    padding: 8px 0;
+  }
+  .shop-v2 .forecast,
+  .shop-v2 .economy,
+  .shop-v2 .crew {
+    padding: 8px 0;
+  }
+  .shop-v2 .hero strong {
+    font-size: 40px;
+  }
+  .shop-v2 .amount strong {
+    font-size: 28px;
+  }
+  .shop-v2 .note,
+  .shop-v2 .sub {
+    display: none;
+  }
+  .shop-v2 .crew li {
+    min-height: 26px;
+  }
+  .shop-v2 .decision {
+    padding: 8px 0;
+  }
+  .shop-v2 .cta {
+    min-height: 48px;
+  }
+  body.merchant .app-shell > header {
+    height: 48px;
+  }
+}
+@media (max-height: 600px) {
+  .shop-v2 .chart.mini .base,
+  .shop-v2 .decision p:empty {
+    display: none;
+  }
+}
+
+/* ---------- 비용 시트 ---------- */
+body.merchant #sheet:has(.shop-form) {
+  border-radius: 12px;
+  max-width: 400px;
+}
+.shop-form {
+  display: grid;
+  gap: 8px;
+}
+.shop-form label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+.shop-form .field {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--s-line);
+  border-radius: 6px;
+  padding: 0 12px;
+  width: 168px;
+  height: 44px;
+}
+.shop-form .field:focus-within {
+  border-color: var(--s-ink);
+}
+.shop-form input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+  margin: 0;
+  background: none;
+  height: auto;
+  box-shadow: none;
+}
+.shop-form .field i {
+  font-style: normal;
+  color: var(--s-dim);
+  margin-left: 6px;
+  font-size: 13px;
+  min-width: 16px;
+}
+.shop-form .estimate {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--s-line);
+  padding-top: 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  background: none;
+}
+.shop-form .estimate b {
+  font-size: 16px;
+}
+.shop-form details {
+  font-size: 12px;
+  color: var(--s-dim);
+}
+.shop-form .lock {
+  font-size: 13px;
+  color: var(--s-dim);
+  text-align: center;
+}
+
+/* ---------- 정산 ---------- */
+body.merchant .ledger {
+  padding: 24px;
+}
+body.merchant .ledger h1 {
+  font-size: 24px;
+}
+body.merchant .ledger .hint {
+  font-size: 12px;
+  color: var(--s-dim);
+}
+body.merchant .ledger .net strong {
+  font-size: 24px;
+}
+body.merchant .ledger-empty {
+  padding: 48px 24px;
+}
+body.merchant .ledger-empty h1 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+body.merchant .ledger-empty p {
+  color: var(--s-dim);
+  font-size: 14px;
+}
+
+/* ---------- 상단 역할 전환 shell (/) ---------- */
+body.show {
+  background: var(--s-road);
+}
+body.show .switcher {
+  height: 56px;
+  background: #fff;
+  border-bottom: 1px solid var(--s-line);
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  gap: 16px;
+}
+body.show .switcher .brand img {
+  width: 28px;
+  height: 32px;
+}
+body.show .switcher .brand .wordmark {
+  width: 92px;
+  height: auto;
+}
+body.show .switcher nav {
+  gap: 4px;
+  margin-right: auto;
+}
+body.show .switcher nav button {
+  color: var(--s-dim);
+  font-size: 14px;
+  font-weight: 620;
+  border-radius: 6px;
+  padding: 8px 12px;
+  min-height: 40px;
+}
+body.show .switcher nav button[aria-pressed="true"] {
+  background: var(--s-ink);
+  color: #fff;
+}
+body.show .switcher .seoul {
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--s-ink);
+  padding: 8px 12px;
+  border: 1px solid var(--s-line);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+body.show .switcher .seoul:hover {
+  border-color: var(--s-ink);
+}
+body.show .switcher [data-do="drawer"] {
+  background: none;
+  color: var(--s-dim);
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 6px;
+}
+body.show .switcher [data-do="drawer"][aria-expanded="true"] {
+  background: #f1f3f7;
+  color: var(--s-ink);
+}
+
+/* dual: 440px 사장님 + 나머지 지도, 1px 경계 */
+body.show #stage.dual {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+}
+body.show .dual figure {
+  width: auto;
+  max-height: none;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+body.show .dual figure.merchant {
+  border-right: 1px solid var(--s-line);
+  background: #fff;
+}
+body.show .dual figcaption {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 12px;
+  margin: 0;
+}
+body.show .dual figure.merchant figcaption {
+  display: none;
+}
+body.show .dual figcaption a {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e5e7eb;
+  background: #11182799;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+body.show .phone {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: 100%;
+}
+@media (min-width: 680px) and (max-width: 899px) {
+  body.show #stage.dual {
+    grid-template-columns: minmax(340px, 44%) 1fr;
+  }
+}
+@media (max-width: 899px) {
+  body.show .switcher .seoul {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  body.show .switcher nav button {
+    padding: 8px;
+  }
+}
+.shop-v2 .night,
+.shop-v2 .night.riverside {
+  background: #fff;
+}
+.shop-v2 .night::after,
+.shop-v2 .night::before {
+  display: none;
+}
+.shop-v2 .forecast {
+  border-top: 0;
+}
+.shop-form .estimate,
+.shop-form .estimate b {
+  color: var(--s-ink);
+}
+.shop-form input::-webkit-inner-spin-button,
+.shop-form input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.shop-form input {
+  -moz-appearance: textfield;
+}
+.shop-form summary {
+  color: var(--s-dim);
+}

@@ -1,0 +1,7 @@
+{
+  "name": "one-more-hour",
+  "private": true,
+  "type": "module",
+  "dependencies": { "qrcode": "1.5.4" },
+  "devDependencies": { "wrangler": "4.176.0" }
+}

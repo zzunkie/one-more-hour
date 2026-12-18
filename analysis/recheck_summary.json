@@ -1,0 +1,178 @@
+{
+  "training": [
+    "2024-11-01",
+    "2025-11-01"
+  ],
+  "testing": [
+    "2025-11-01",
+    "2026-11-01"
+  ],
+  "train_rows": 20075,
+  "test_rows": 20075,
+  "districts": 55,
+  "entrants": [
+    "11200660",
+    "11590620"
+  ],
+  "exits": [
+    "11500620"
+  ],
+  "shared": 19345,
+  "changed": {
+    "y": 0,
+    "lag4": 106,
+    "ev_here": 0,
+    "ev_short": 0,
+    "ev_near": 0
+  },
+  "old_all": {
+    "nights": 19710,
+    "median_pct": 8.022395,
+    "busy": 3286,
+    "alerts": 2926,
+    "hits": 1772,
+    "busy_median_pct": 14.505511
+  },
+  "old_jongno": {
+    "nights": 365,
+    "median_pct": 5.462287,
+    "busy": 61,
+    "alerts": 72,
+    "hits": 55,
+    "busy_median_pct": 5.752031
+  },
+  "floor_count": 213,
+  "nonpositive_baseline": 103,
+  "raw_median_pct": {
+    "lag4": 11.994800978639315,
+    "p1930": 7.946878935931548
+  },
+  "affected_event_days": 217,
+  "all": {
+    "lag4": {
+      "nights": 20075,
+      "median_pct": 11.990815,
+      "busy": 3387,
+      "alerts": 0,
+      "hits": 0,
+      "busy_median_pct": 24.783358
+    },
+    "p1630": {
+      "nights": 20075,
+      "median_pct": 9.516938,
+      "busy": 3387,
+      "alerts": 2516,
+      "hits": 1426,
+      "busy_median_pct": 17.155349
+    },
+    "p1930": {
+      "nights": 20075,
+      "median_pct": 7.945431,
+      "busy": 3387,
+      "alerts": 3218,
+      "hits": 1932,
+      "busy_median_pct": 14.156544
+    },
+    "no_events": {
+      "nights": 20075,
+      "median_pct": 7.95661,
+      "busy": 3387,
+      "alerts": 3202,
+      "hits": 1921,
+      "busy_median_pct": 14.109544
+    },
+    "prior_day": {
+      "nights": 20075,
+      "median_pct": 7.951413,
+      "busy": 3387,
+      "alerts": 3188,
+      "hits": 1908,
+      "busy_median_pct": 14.292463
+    }
+  },
+  "jongno": {
+    "lag4": {
+      "nights": 365,
+      "median_pct": 11.368302,
+      "busy": 61,
+      "alerts": 0,
+      "hits": 0,
+      "busy_median_pct": 24.398619
+    },
+    "p1630": {
+      "nights": 365,
+      "median_pct": 8.457677,
+      "busy": 61,
+      "alerts": 49,
+      "hits": 32,
+      "busy_median_pct": 15.267363
+    },
+    "p1930": {
+      "nights": 365,
+      "median_pct": 5.434358,
+      "busy": 61,
+      "alerts": 77,
+      "hits": 56,
+      "busy_median_pct": 5.764855
+    },
+    "no_events": {
+      "nights": 365,
+      "median_pct": 5.416598,
+      "busy": 61,
+      "alerts": 78,
+      "hits": 57,
+      "busy_median_pct": 5.857042
+    },
+    "prior_day": {
+      "nights": 365,
+      "median_pct": 5.383572,
+      "busy": 61,
+      "alerts": 78,
+      "hits": 57,
+      "busy_median_pct": 5.625858
+    }
+  },
+  "seongsu": {
+    "lag4": {
+      "nights": 365,
+      "median_pct": 9.165011,
+      "busy": 34,
+      "alerts": 0,
+      "hits": 0,
+      "busy_median_pct": 20.81346
+    },
+    "p1630": {
+      "nights": 365,
+      "median_pct": 5.783358,
+      "busy": 34,
+      "alerts": 40,
+      "hits": 22,
+      "busy_median_pct": 9.25759
+    },
+    "p1930": {
+      "nights": 365,
+      "median_pct": 4.188655,
+      "busy": 34,
+      "alerts": 51,
+      "hits": 25,
+      "busy_median_pct": 8.229801
+    },
+    "no_events": {
+      "nights": 365,
+      "median_pct": 4.163592,
+      "busy": 34,
+      "alerts": 53,
+      "hits": 26,
+      "busy_median_pct": 7.704983
+    },
+    "prior_day": {
+      "nights": 365,
+      "median_pct": 4.29238,
+      "busy": 34,
+      "alerts": 54,
+      "hits": 27,
+      "busy_median_pct": 7.776769
+    }
+  },
+  "event_rows": 19878
+}

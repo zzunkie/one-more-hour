@@ -1,0 +1,171 @@
+/* 체험 무대: 넓은 화면은 안내 + 휴대폰 두 대, 좁은 화면은 휴대폰 한 대를 바꿔 가며 본다.
+   휴대폰 틀은 overflow: clip으로 둔다. 화면 안에서 초점이 옮겨 갈 때 브라우저가 틀을 스크롤해 화면이 밀려 올라가지 않게 한다. */
+body.try-stage { background: radial-gradient(1200px 600px at 70% -10%, #1a2542 0%, var(--night) 60%) fixed, var(--night); min-height: 100vh; }
+.ts { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 12px 12px 20px; }
+.ts-top { display: flex; align-items: center; gap: 10px; height: 44px; }
+.ts-top .wm { font-size: 20px; }
+.ts-tag { font-size: 12px; font-weight: 700; color: var(--yellow); border: 1px solid var(--yellow-line); border-radius: 99px; padding: 3px 9px; }
+.ts-top .sp { flex: 1; }
+.ts-link { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); font-size: 14px; text-decoration: none; }
+.ts-link:hover { color: var(--ink); }
+.ts-side { display: none; }
+.ts-switch { display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 12px; width: max-content; margin: 0 auto; }
+.ts-switch button { border: 0; background: none; color: var(--ink-2); font: 600 15px/1 var(--body); padding: 10px 22px; border-radius: 9px; cursor: pointer; }
+.ts-switch button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
+.ts-phones { display: flex; justify-content: center; gap: 40px; }
+.ts-phone { margin: 0; display: none; flex-direction: column; align-items: center; gap: 10px; }
+.ts-phone.on { display: flex; }
+.ts-phone figcaption { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.ts-screen { width: calc(var(--w, 390px) * var(--ts-scale, 1)); height: calc(var(--h, 844px) * var(--ts-scale, 1)); border-radius: calc(34px * var(--ts-scale, 1)); overflow: hidden; overflow: clip; background: var(--night); box-shadow: 0 0 0 1px var(--line-2), 0 0 0 calc(9px * var(--ts-scale, 1)) #05070d, 0 0 0 calc(10px * var(--ts-scale, 1)) var(--line-2), 0 30px 80px rgba(0, 0, 0, .55); }
+.ts-screen { position: relative; }
+/* 예시 가게를 바꾸는 동안 덮는 로딩 화면(스플래시와 같은 바탕) */
+.ts-cover { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 24px; background: radial-gradient(120% 80% at 50% 100%, rgba(255, 72, 0, .14), transparent 60%), var(--night); opacity: 0; visibility: hidden; transition: opacity .22s var(--ease), visibility .22s; }
+.ts-busy .ts-cover { opacity: 1; visibility: visible; }
+.ts-cover img { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 14px 40px rgba(254, 120, 0, .18); margin-bottom: 8px; }
+.ts-cover b { font-family: var(--brand); font-weight: 900; font-size: 24px; letter-spacing: -.02em; color: var(--ink); }
+.ts-cover small { font-size: 14px; color: var(--ink-3); }
+.ts-cover .ts-bar { width: 120px; height: 3px; margin-top: 14px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; position: relative; }
+.ts-cover .ts-bar::after { content: ""; position: absolute; inset: 0; width: 40%; border-radius: inherit; background: var(--yellow); animation: ts-load 1s ease-in-out infinite; }
+@keyframes ts-load { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.ts-screen iframe { width: var(--w, 390px); height: var(--h, 844px); border: 0; transform: scale(var(--ts-scale, 1)); transform-origin: 0 0; display: block; background: var(--night); }
+.ts-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; transition: .25s var(--ease); background: var(--day); color: var(--day-ink); font-weight: 600; font-size: 14px; padding: 12px 18px; border-radius: 12px; pointer-events: none; z-index: 10; }
+.ts-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.ts-wide .ts { grid-template-columns: 380px 1fr; grid-template-rows: 44px 1fr; column-gap: 36px; row-gap: 20px; padding: 16px 32px 24px; height: 100vh; box-sizing: border-box; }
+.ts-wide .ts-top { grid-column: 1 / -1; }
+.ts-wide .ts-switch { display: none; }
+.ts-wide .ts-phone { display: flex; }
+.ts-wide .ts-phones { align-items: flex-start; padding-top: 4px; }
+.ts-wide .ts-side { display: flex; flex-direction: column; min-height: 0; overflow: auto; padding-right: 4px; scrollbar-width: none; }
+.ts-wide .ts-side::-webkit-scrollbar { display: none; }
+.ts-kicker { color: var(--yellow); font-weight: 700; font-size: 14px; margin: 18px 0 10px; }
+.ts-side h1 { font-family: var(--brand); font-weight: 900; font-size: 28px; line-height: 1.25; letter-spacing: -.03em; margin: 0; }
+.ts-side h1 em { font-style: normal; color: var(--yellow); }
+.ts-lede { color: var(--ink-2); font-size: 16px; line-height: 1.55; margin: 12px 0 0; }
+/* 예시 가게 고르기: 업종마다 지어낸 가게 하나씩 */
+.ts-pick { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; }
+.ts-pick > span { flex: none; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.ts-seg { display: flex; gap: 2px; min-width: 0; padding: 3px; background: var(--surface); border-radius: 11px; box-shadow: inset 0 0 0 1px var(--line); overflow-x: auto; scrollbar-width: none; }
+.ts-seg::-webkit-scrollbar { display: none; }
+.ts-pick.ts-theme { margin-top: 8px; }
+/* 예시 가게와 화면 테마는 사장님 앱 바로 위에 둔다. 손님 쪽은 같은 높이의 빈 줄로 두 휴대폰 위치를 맞춘다. */
+.ts-tools { align-self: stretch; display: flex; flex-direction: column; gap: 6px; }
+.ts-wide .ts-tools { height: 78px; justify-content: flex-end; white-space: nowrap; }
+.ts-tools .ts-pick { margin: 0; gap: 10px; }
+.ts-tools .ts-pick > span { font-size: 13px; width: 52px; }
+.ts-tools .ts-seg button { padding: 7px 10px; font-size: 13.5px; }
+.ts-tools .ts-theme small { color: var(--ink-3); font-size: 12.5px; }
+.ts-seg button { flex: none; border: 0; background: none; color: var(--ink-2); font: 600 14px/1 var(--body); padding: 9px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.ts-seg button:hover { color: var(--ink); }
+.ts-seg button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.ts-seg button:disabled { cursor: progress; }
+.ts-steps { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; }
+.ts-steps li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ts-steps li:last-child { border-bottom: 1px solid var(--line); }
+.ts-time { font-family: var(--num); font-weight: 600; font-size: 15px; color: var(--ink-2); padding-top: 1px; }
+.ts-steps b { display: block; font-size: 16px; font-weight: 700; color: var(--ink-2); letter-spacing: -.01em; }
+.ts-steps small { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.5; margin-top: 4px; }
+.ts-steps li.now .ts-time { color: var(--yellow); }
+.ts-steps li.now b { color: var(--ink); }
+.ts-steps li.done b, .ts-steps li.done .ts-time { color: var(--ink-3); }
+.ts-steps li.done .ts-time::after { content: " ✓"; color: var(--ok); }
+.ts-act { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: 600 14px/1 var(--body); padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+.ts-act:hover { background: var(--surface-2); }
+.ts-steps li.now .ts-act, .ts-act.ts-go { background: var(--yellow); border-color: var(--yellow); color: var(--day-ink); }
+a.ts-act { text-decoration: none; }
+.ts-foot { margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ts-reset { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--ink); font: 600 15px/1 var(--body); padding: 6px 0; cursor: pointer; }
+.ts-reset:hover:not(:disabled) { color: var(--yellow-hi); }
+.ts-reset:disabled { opacity: .4; cursor: default; }
+.ts-again { display: flex; gap: 18px; }
+.ts-foot small { color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .ts-toast { transition: none; } }
+/* 노트북처럼 높이가 낮은 화면: 왼쪽 설명이 각주까지 한 화면에 들어가게 줄인다 */
+@media (max-height: 900px) {
+  .ts-wide .ts { row-gap: 12px; padding-bottom: 16px; }
+  .ts-kicker { margin: 8px 0 6px; font-size: 13px; }
+  .ts-side h1 { font-size: 24px; }
+  .ts-lede { font-size: 14.5px; margin-top: 8px; }
+  .ts-pick { margin-top: 12px; }
+  .ts-steps { margin-top: 12px; }
+  .ts-steps li { padding: 8px 0; }
+  .ts-steps b { font-size: 15px; }
+  .ts-steps small { font-size: 13.5px; }
+  .ts-act { margin-top: 6px; padding: 8px 12px; font-size: 13.5px; }
+  .ts-foot { padding-top: 10px; gap: 6px; }
+  .ts-foot small { font-size: 12.5px; }
+}
+@media (max-height: 740px) {
+  .ts-lede { display: none; }
+  .ts-pick { margin-top: 10px; }
+  .ts-pick.ts-theme { margin-top: 6px; }
+  .ts-steps li { padding: 4px 0; }
+  .ts-act { margin-top: 4px; }
+}
+
+/* 좁은 화면: 제목과 단계 버튼을 위에 짧게 둔다. */
+body:not(.ts-wide) .ts-side { display: block; }
+/* 예시 가게 고르기가 들어간 만큼 앱 화면이 줄지 않게, 날짜 줄은 앱 첫 화면에 맡기고 뺀다 */
+body:not(.ts-wide) .ts-kicker { display: none; }
+body:not(.ts-wide) .ts-pick { margin-top: 10px; gap: 10px; }
+/* 좁은 화면은 앱 화면 높이를 지키려고 테마 줄을 빼고, 앱 안 내 가게 > 화면 테마로 바꾼다 */
+body:not(.ts-wide) .ts-theme { display: none; }
+body:not(.ts-wide) .ts-tools { display: none; }
+/* 좁은 화면: 제목은 빼고(앱 첫 화면이 같은 질문을 한다), 사장님/손님 전환과 예시 가게 고르기를 한 줄에 둔다 */
+.ts-bar { display: none; }
+body:not(.ts-wide) .ts-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+body:not(.ts-wide) .ts-switch { margin: 0; padding: 3px; }
+body:not(.ts-wide) .ts-switch button { padding: 9px 16px; font-size: 14px; }
+.ts-mini { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.ts-mini select { appearance: none; -webkit-appearance: none; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23A7B0C4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; color: var(--ink); font: 600 14px/1 var(--body); padding: 10px 30px 10px 12px; }
+.ts-mini select:disabled { opacity: .5; }
+body:not(.ts-wide) .ts-side h1 { display: none; }
+body:not(.ts-wide) .ts-steps { margin-top: 0; }
+body:not(.ts-wide) .ts-act { padding: 8px 12px; font-size: 13.5px; }
+body:not(.ts-wide) .ts-pick > span { font-size: 13px; }
+body:not(.ts-wide) .ts-seg button { padding: 9px 10px; }
+body:not(.ts-wide) .ts-lede, body:not(.ts-wide) .ts-steps b, body:not(.ts-wide) .ts-steps small, body:not(.ts-wide) .ts-foot small { display: none; }
+body:not(.ts-wide) .ts-steps { flex-direction: row; gap: 8px; overflow-x: auto; margin-top: 12px; scrollbar-width: none; }
+body:not(.ts-wide) .ts-steps li, body:not(.ts-wide) .ts-steps li:last-child { display: flex; align-items: center; gap: 6px; border: 0; padding: 0; flex: none; }
+body:not(.ts-wide) .ts-steps li:first-child { display: none; }
+body:not(.ts-wide) .ts-time { display: none; }
+body:not(.ts-wide) .ts-act { margin: 0; white-space: nowrap; }
+body:not(.ts-wide) .ts-foot { display: none; }
+.ts-wide .ts-narrow { display: none !important; }
+.ts > * { min-width: 0; }
+body:not(.ts-wide) .ts { gap: 10px; padding-bottom: 12px; }
+body:not(.ts-wide) .ts-phone figcaption { display: none; }
+/* 좁은 화면: 바깥을 앱보다 밝은 남색으로 두고 휴대폰 테두리를 그려, 틀 안이 앱 화면이라는 것이 보이게 한다 */
+body.try-stage:not(.ts-wide) { background: linear-gradient(180deg, #1d2745 0%, #151d35 100%) fixed; }
+body:not(.ts-wide) .ts-screen { border-radius: 26px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 0 0 6px #05070d, 0 0 0 7px rgba(255, 255, 255, .14), 0 20px 44px rgba(0, 0, 0, .5); }
+body:not(.ts-wide) .ts-phones { padding: 6px 7px 0; }
+/* 자치구 리포트: 넓은 무대에서 휴대폰 두 대 자리에 PC 화면으로 */
+.ts-desk { display: none; margin: 0; flex-direction: column; gap: 10px; width: 100%; align-items: center; }
+.ts-desk figcaption { width: calc(1280px * var(--ds, 1)); display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.ts-desk button.ts-link { border: 0; background: none; font: 600 14px/1 var(--body); cursor: pointer; padding: 4px 0; }
+.ts-desk-screen { width: calc(1280px * var(--ds, 1)); height: calc(var(--dh, 800px) * var(--ds, 1)); border-radius: 12px; overflow: hidden; overflow: clip; background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 30px 80px rgba(0, 0, 0, .55); }
+.ts-desk-screen iframe { width: 1280px; height: var(--dh, 800px); border: 0; transform: scale(var(--ds, 1)); transform-origin: 0 0; display: block; background: #fff; }
+.ts-wide.ts-report .ts-phone { display: none; }
+.ts-wide.ts-report .ts-desk { display: flex; }
+
+/* 휴대폰: 단계 목록 대신 지금 할 일 한 줄과 버튼 하나를 둔다(넓은 화면은 왼쪽 단계 목록 그대로) */
+.ts-guide { display: none; }
+body:not(.ts-wide) .ts-side { display: none; }
+body:not(.ts-wide) .ts-guide { display: grid; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(10, 16, 32, .55); box-shadow: inset 0 0 0 1px var(--line-2); }
+.ts-g-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ts-g-n { flex: none; font-family: var(--num); font-weight: 700; font-size: 13px; color: var(--yellow); }
+.ts-g-head b { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-g-back { flex: none; display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; color: var(--ink-2); font: 600 13px/1 var(--body); padding: 4px 0 4px 6px; cursor: pointer; }
+.ts-g-back:disabled { opacity: .35; cursor: default; }
+.ts-g-hint { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.ts-guide .ts-g-btn { margin: 0; width: 100%; justify-content: center; padding: 12px 14px; font-size: 15px; white-space: nowrap; }
+.ts-g-row { display: flex; align-items: center; gap: 8px; }
+.ts-g-row .ts-g-hint { flex: 1; }
+.ts-g-skip { flex: none; display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; color: var(--yellow); font: 600 13.5px/1 var(--body); padding: 6px 0; cursor: pointer; }
+/* 휴대폰: 맨 위 로고 줄은 앱 안 머리와 겹치므로 빼고, 실제 서비스 링크는 화면 전환 줄 끝에 둔다 */
+body:not(.ts-wide) .ts-top { display: none; }
+.ts-real { display: none; }
+body:not(.ts-wide) .ts-real { display: inline-flex; flex: none; font-size: 13.5px; margin-left: auto; }
+body:not(.ts-wide) .ts-bar { justify-content: flex-start; gap: 8px; }
+body:not(.ts-wide) .ts-mini select { padding: 9px 28px 9px 11px; font-size: 13.5px; }
+body:not(.ts-wide) .ts-guide { gap: 8px; padding: 11px 13px; }

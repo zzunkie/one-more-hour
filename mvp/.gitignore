@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.sqlite*
+.qa/
+.private/
+.env*
+worker/public/
+worker/src/bundle.json
+worker/.wrangler/
+worker/node_modules/
+worker/.dev.vars*
